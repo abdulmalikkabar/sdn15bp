@@ -6,7 +6,7 @@ Audience: orang tua murid, calon peserta didik baru, alumni, guru, dan masyaraka
 Domain: lembaga pendidikan dasar negeri (SDN 15 Bunga Pasang, NPSN 10302160).
 Tone: resmi, cerah, tenang, mudah dibaca di ponsel oleh orang tua, dan terbuka terhadap data sekolah yang dapat diverifikasi.
 
-Dials: `ENERGY 1 / RHYTHM 2 / MOTION 1`
+Dials: `ENERGY 2 / RHYTHM 3 / MOTION 2`
 
 ## Palet Warna (Resmi & Cerah Tut Wuri)
 
@@ -40,10 +40,10 @@ Alasan pemilihan (R-06): menghindari font bawaan AI (Inter/Geist/Space Grotesk).
   - Tombol & input: `8px` (`rounded-lg`) agar terasa tegas dan mudah ditekan.
   - Kartu konten & tabel: `12px` (`rounded-xl`).
   - Lencana status fungsional (misal status PPDB / kategori GTK): `6px` (`rounded-md`), bukan pil penuh di semua elemen.
-- **Bayangan / Elevasi (R-12)**: sebagian besar kartu duduk rata (`border` halus tanpa bayangan tebal). Bayangan halus hanya dipakai pada bilah navigasi lengket saat menggulir dan dialog modal (`<dialog>`).
-- **Glass & Glow (R-10, R-13)**: 0 glow, 0 glassmorphism pada kartu. Permukaan padat agar kontras tetap tinggi di luar ruangan pada layar ponsel.
-- **Ritme Tata Letak (`RHYTHM 2`)**: variasi komposisi yang terukur antara hero dua kolom asimetris (identitas + ringkasan angka nyata SISFO), pita sambutan kepala sekolah yang tenang, grid direktori guru berbasis foto potret, serta blok akses Portal Alumni yang kontras (biru dongker).
-- **Gerakan (`MOTION 1`)**: hanya transisi hover/focus/active singkat (150ms) dan menghormati `@media (prefers-reduced-motion: reduce)`. Tanpa animasi melayang, tanpa denyut tak berujung.
+- **Bayangan / Elevasi (R-12)**: sebagian besar kartu duduk rata (`border` halus). Elevasi bayangan dipakai secara terukur pada tiga titik kunci: pita statistik SISFO yang menjembatani hero biru dongker ke konten putih, bingkai slideshow hero, serta dialog modal (`<dialog>`).
+- **Glass & Glow (R-10, R-13)**: 0 glow, 0 glassmorphism pada kartu konten. Permukaan padat agar kontras tetap tinggi di luar ruangan pada layar ponsel.
+- **Ritme Tata Letak (`RHYTHM 3`)**: variasi komposisi editorial yang tegas antar bagian: hero biru dongker gelap dua kolom dengan panggung slideshow otomatis, jembatan statistik SISFO melayang, sambutan kepala sekolah lengkap dengan foto potret resmi, slide geser horizontal (`scroll-snap`) seluruh guru & tendik, tata letak asimetris berita & layanan cepat, serta blok tracer alumni dengan batang progres.
+- **Gerakan (`MOTION 2`)**: transisi crossfade slideshow otomatis (4,5 detik dengan tombol Jeda/Putar sesuai WCAG 2.2.2), geser mulus horizontal (`scroll-snap`) pada slide guru, serta hover lift halus 150ms pada kartu interaktif. Seluruh gerakan non-esensial dimatikan otomatis pada `@media (prefers-reduced-motion: reduce)`.
 
 ## Identitas & Batas Data
 

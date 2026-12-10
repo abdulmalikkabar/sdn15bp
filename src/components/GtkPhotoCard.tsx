@@ -10,18 +10,18 @@ export function GtkPhotoCard({ person }: { person: GtkItem }) {
   const initials = getInitials(person.nama);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-white">
-      {/* Bingkai foto potret 4:5 dengan dimensi tetap agar nol pergeseran tata letak (R-40) */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--color-surface)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-white transition-transform duration-150 hover:-translate-y-0.5">
+      {/* Bingkai foto potret 3:4 dengan dimensi tetap agar nol pergeseran tata letak (R-40) */}
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--color-surface)]">
         {hasPhoto ? (
           <img
             src={person.fotoUrl}
             alt={`Foto ${person.nama}, ${person.jabatan}`}
             width={320}
-            height={400}
+            height={426}
             loading="lazy"
             onError={() => setImgError(true)}
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
           <div
@@ -32,7 +32,7 @@ export function GtkPhotoCard({ person }: { person: GtkItem }) {
               {initials}
             </div>
             <span className="mt-3 text-xs font-medium text-[var(--color-ink-muted)]">
-              Foto belum diunggah di WEB_Foto_GTK
+              Foto belum tersedia
             </span>
           </div>
         )}
@@ -51,7 +51,7 @@ export function GtkPhotoCard({ person }: { person: GtkItem }) {
           {person.jabatan}
         </p>
 
-        <dl className="mt-3 space-y-1 border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-ink-muted)]">
+        <dl className="mt-auto space-y-1 border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-ink-muted)]">
           {person.mapel ? (
             <div className="flex justify-between gap-2">
               <dt className="font-semibold text-[var(--color-ink)]">Bidang</dt>
