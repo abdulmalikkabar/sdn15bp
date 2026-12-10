@@ -6,13 +6,14 @@ import { useEffect, useRef, useState } from "react";
 import type { SekolahInfo } from "@/types/sisfo";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Beranda" },
-  { href: "/profil", label: "Profil" },
-  { href: "/guru", label: "Guru & Tendik" },
-  { href: "/berita", label: "Berita" },
-  { href: "/galeri", label: "Galeri" },
-  { href: "/alumni", label: "Alumni" },
-  { href: "/ppdb", label: "PPDB" },
+  { href: "/#beranda", pageHref: "/", label: "Beranda" },
+  { href: "/#sambutan", pageHref: "/profil", label: "Sambutan" },
+  { href: "/#guru", pageHref: "/guru", label: "Guru & Tendik" },
+  { href: "/#berita", pageHref: "/berita", label: "Berita" },
+  { href: "/#profil-rombel", pageHref: "/profil", label: "Profil" },
+  { href: "/galeri", pageHref: "/galeri", label: "Galeri" },
+  { href: "/#alumni", pageHref: "/alumni", label: "Alumni" },
+  { href: "/#ppdb", pageHref: "/ppdb", label: "PPDB" },
 ];
 
 export function SiteHeader({ sekolah }: { sekolah: SekolahInfo }) {
@@ -99,18 +100,18 @@ export function SiteHeader({ sekolah }: { sekolah: SekolahInfo }) {
 
         {/* Navigasi Desktop */}
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+                item.href === "/galeri"
+                  ? pathname.startsWith("/galeri")
+                  : item.href === "/#beranda" && pathname === "/";
               return (
-                <li key={item.href}>
+                <li key={item.label}>
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    className={`inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
                       isActive
                         ? "bg-[var(--color-primary)] text-white"
                         : "text-[var(--color-ink)] hover:bg-[var(--color-surface)] hover:text-[var(--color-primary)]"
@@ -176,11 +177,11 @@ export function SiteHeader({ sekolah }: { sekolah: SekolahInfo }) {
             <ul className="space-y-1.5">
               {NAV_ITEMS.map((item) => {
                 const isActive =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                  item.href === "/galeri"
+                    ? pathname.startsWith("/galeri")
+                    : item.href === "/#beranda" && pathname === "/";
                 return (
-                  <li key={item.href}>
+                  <li key={item.label}>
                     <Link
                       href={item.href}
                       onClick={closeMenu}
