@@ -25,7 +25,7 @@
 var CONFIG = {
   SPREADSHEET_ID: '16NY3q1oCk1yJv_AtCx_G5jQb2cJwlijg0XoWBEwHd7w',
   DEFAULT_ALUMNI_URL: 'https://script.google.com/macros/s/AKfycbxC1y7wvp4gf2F9QuCzlezNXHl1uKmAZp9HWVwiXg29G7-eS5jScQ96b4MCl6v41MHK/exec?page=alumni',
-  CACHE_TTL_SECONDS: 300 // 5 menit cache di sisi GAS
+  CACHE_TTL_SECONDS: 60 // 1 menit cache di sisi GAS agar perubahan sheet cepat tampil
 };
 
 /**
@@ -192,6 +192,10 @@ function normalizeDriveImageUrl_(rawUrl) {
   return url;
 }
 
+function normalizeKey_(k) {
+  return String(k || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+}
+
 function readKeyValueSheet_(ss, sheetName) {
   var sheet = ss.getSheetByName(sheetName);
   var map = {};
@@ -200,11 +204,23 @@ function readKeyValueSheet_(ss, sheetName) {
   for (var i = 0; i < values.length; i++) {
     var key = String(values[i][0] || '').trim();
     var val = String(values[i][1] || '').trim();
-    if (key && key.toLowerCase() !== 'kunci' && key.toLowerCase() !== 'key') {
+    var norm = normalizeKey_(key);
+    if (key && norm !== 'kunci' && norm !== 'key') {
       map[key] = val;
+      map[norm] = val;
     }
   }
   return map;
+}
+
+function findHeaderIndex_(headers, aliases) {
+  for (var a = 0; a < aliases.length; a++) {
+    var target = normalizeKey_(aliases[a]);
+    for (var i = 0; i < headers.length; i++) {
+      if (normalizeKey_(headers[i]) === target) return i;
+    }
+  }
+  return -1;
 }
 
 /**
@@ -216,38 +232,49 @@ function getSekolahData_(ss) {
   var wp = readKeyValueSheet_(ss, 'WEB_Profil');
 
   return {
-    nama: wp['Nama_Resmi'] || ds['Nama Sekolah'] || 'SDN 15 Bunga Pasang',
-    npsn: wp['NPSN'] || '10302160',
+    nama: wp['nama_resmi'] || ds['nama_sekolah'] || 'SDN 15 Bunga Pasang',
+    npsn: wp['npsn'] || '10302160',
     jenjang: 'Sekolah Dasar Negeri',
-    kecamatan: ds['Kecamatan'] || 'IV Jurai',
-    kabupaten: wp['Kabupaten'] || 'Pesisir Selatan',
-    provinsi: wp['Provinsi'] || 'Sumatera Barat',
-    alamat: wp['Alamat'] || 'Bunga Pasang, Kenagarian Bungo Pasang Salido, Kec. IV Jurai, Kab. Pesisir Selatan, Prov. Sumatera Barat 25651',
-    telepon: wp['Telepon'] || '081378950309',
-    email: wp['Email'] || 'uptsdn15bungapasang@gmail.com',
-    tahunAjaran: wp['Tahun_Ajaran'] || '2026/2027',
-    kepalaSekolah: wp['Kepala_Sekolah'] || 'Inni Dahri, S.Pd',
-    jabatanKepalaSekolah: wp['Jabatan_Kepala_Sekolah'] || 'Plt. Kepala Sekolah',
-    akreditasi: wp['Akreditasi'] || '',
-    jamLayanan: wp['Jam_Layanan'] || 'Senin - Sabtu, 07.30 - 13.00 WIB',
-    logoUrl: normalizeDriveImageUrl_(wp['Logo_URL'] || ''),
-    heroFotoUrl: normalizeDriveImageUrl_(wp['Hero_Foto_URL'] || ''),
-    mapsUrl: wp['Google_Maps_URL'] || '',
-    alumniPortalUrl: wp['URL_Web_Alumni'] || CONFIG.DEFAULT_ALUMNI_URL,
-    visi: wp['Visi'] || '',
-    misi: wp['Misi']
-      ? wp['Misi'].split(/\r?\n/).map(function (s) { return s.replace(/^[-•*\d.)\s]+/, '').trim(); }).filter(Boolean)
+    kecamatan: ds['kecamatan'] || 'IV Jurai',
+    kabupaten: wp['kabupaten'] || 'Pesisir Selatan',
+    provinsi: wp['provinsi'] || 'Sumatera Barat',
+    alamat: wp['alamat'] || 'Bunga Pasang, Kenagarian Bungo Pasang Salido, Kec. IV Jurai, Kab. Pesisir Selatan, Prov. Sumatera Barat 25651',
+    telepon: wp['telepon'] || '081378950309',
+    email: wp['email'] || 'uptsdn15bungapasang@gmail.com',
+    tahunAjaran: wp['tahun_ajaran'] || '2026/2027',
+    kepalaSekolah: wp['kepala_sekolah'] || 'Inni Dahri, S.Pd',
+    jabatanKepalaSekolah: wp['jabatan_kepala_sekolah'] || 'Plt. Kepala Sekolah',
+    akreditasi: wp['akreditasi'] || '',
+    jamLayanan: wp['jam_layanan'] || 'Senin - Sabtu, 07.30 - 13.00 WIB',
+    logoUrl: normalizeDriveImageUrl_(wp['logo_url'] || ''),
+    heroFotoUrl: normalizeDriveImageUrl_(wp['hero_foto_url'] || ''),
+    mapsUrl: wp['google_maps_url'] || '',
+    alumniPortalUrl: wp['url_web_alumni'] || CONFIG.DEFAULT_ALUMNI_URL,
+    visi: wp['visi'] || '',
+    misi: wp['misi']
+      ? wp['misi'].split(/\r?\n/).map(function (s) { return s.replace(/^[-•*\d.)\s]+/, '').trim(); }).filter(Boolean)
       : [],
-    sambutanKepalaSekolah: wp['Sambutan_Kepala_Sekolah'] || ''
+    sambutanKepalaSekolah: wp['sambutan_kepala_sekolah'] || wp['sambutan'] || ''
   };
 }
 
 /**
- * 2. Statistik Agregat Siswa (Data_Siswa)
+ * 2. Statistik Agregat Siswa (Data_Siswa, fallback otomatis ke db_siswa)
  * HANYA mengembalikan jumlah agregat per rombel & jenis kelamin. Tidak ada data individu.
  */
 function getStatistikSiswa_(ss) {
-  var sheet = ss.getSheetByName('Data_Siswa');
+  var result = readStatistikFromSheet_(ss.getSheetByName('Data_Siswa'), true);
+  if (result.totalSiswaAktif === 0) {
+    var fallback = readStatistikFromSheet_(ss.getSheetByName('db_siswa'), false);
+    if (fallback.totalSiswaAktif > 0) {
+      fallback.lulusanPerTahun = result.lulusanPerTahun.length > 0 ? result.lulusanPerTahun : fallback.lulusanPerTahun;
+      return fallback;
+    }
+  }
+  return result;
+}
+
+function readStatistikFromSheet_(sheet, requireAktifStatus) {
   if (!sheet) {
     return { totalSiswaAktif: 0, lakiLaki: 0, perempuan: 0, jumlahRombel: 0, rombel: [], lulusanPerTahun: [] };
   }
@@ -257,11 +284,23 @@ function getStatistikSiswa_(ss) {
     return { totalSiswaAktif: 0, lakiLaki: 0, perempuan: 0, jumlahRombel: 0, rombel: [], lulusanPerTahun: [] };
   }
 
-  var headers = values[0].map(function (h) { return String(h || '').trim(); });
-  var idxStatus = headers.indexOf('Status');
-  var idxKelas = headers.indexOf('Kelas');
-  var idxJk = headers.indexOf('Jenis_Kelamin');
-  var idxTahunLulus = headers.indexOf('Tahun_Lulus');
+  // Cari baris header dalam 6 baris pertama (mendukung Data_Siswa baris 1 dan db_siswa baris 4)
+  var headerRowIdx = 0;
+  for (var r = 0; r < Math.min(6, values.length); r++) {
+    var testIdxKelas = findHeaderIndex_(values[r], ['kelas', 'rombel', 'rombel_saat_ini', 'tingkat']);
+    var testIdxJk = findHeaderIndex_(values[r], ['jenis_kelamin', 'jk', 'l/p']);
+    if (testIdxKelas >= 0 || testIdxJk >= 0) {
+      headerRowIdx = r;
+      break;
+    }
+  }
+
+  var headers = values[headerRowIdx];
+  var idxStatus = findHeaderIndex_(headers, ['status', 'status_siswa']);
+  var idxKelas = findHeaderIndex_(headers, ['kelas', 'rombel', 'rombel_saat_ini']);
+  var idxJk = findHeaderIndex_(headers, ['jenis_kelamin', 'jk', 'l/p']);
+  var idxNama = findHeaderIndex_(headers, ['nama_lengkap', 'nama', 'nama_siswa', 'nama_peserta_didik']);
+  var idxTahunLulus = findHeaderIndex_(headers, ['tahun_lulus']);
 
   var total = 0;
   var totalL = 0;
@@ -269,13 +308,21 @@ function getStatistikSiswa_(ss) {
   var rombelMap = {};
   var lulusMap = {};
 
-  for (var i = 1; i < values.length; i++) {
+  for (var i = headerRowIdx + 1; i < values.length; i++) {
     var row = values[i];
+    var nama = idxNama >= 0 ? String(row[idxNama] || '').trim() : '';
+    var kelas = idxKelas >= 0 ? String(row[idxKelas] || '').trim() : '';
+    var jk = idxJk >= 0 ? String(row[idxJk] || '').trim().toUpperCase() : '';
     var status = idxStatus >= 0 ? String(row[idxStatus] || '').trim().toLowerCase() : '';
-    if (status === 'aktif') {
+
+    if (!nama && !kelas && !jk) continue;
+
+    var isAktif = requireAktifStatus
+      ? (status === 'aktif' || (!status && kelas && !/lulus|keluar|mutasi/.test(status)))
+      : (!status || status === 'aktif');
+
+    if (isAktif && kelas) {
       total++;
-      var kelas = idxKelas >= 0 ? String(row[idxKelas] || '').trim() : 'Belum terdata';
-      var jk = idxJk >= 0 ? String(row[idxJk] || '').trim().toUpperCase() : '';
       if (jk.indexOf('L') === 0) totalL++;
       else if (jk.indexOf('P') === 0) totalP++;
 
@@ -450,11 +497,11 @@ function getAlumniStatistik_(ss) {
     return { totalTerdata: 0, perTahun: [], perJenjang: [], sekolahTujuanTerbanyak: [] };
   }
 
-  var headers = values[0].map(function (h) { return String(h || '').trim(); });
-  var idxNama = headers.indexOf('Nama_Lengkap');
-  var idxTahun = headers.indexOf('Tahun_Lulus');
-  var idxStatus = headers.indexOf('Status_Pendidikan');
-  var idxSekolah = headers.indexOf('Nama_Sekolah_Tujuan');
+  var headers = values[0];
+  var idxNama = findHeaderIndex_(headers, ['nama_lengkap', 'nama']);
+  var idxTahun = findHeaderIndex_(headers, ['tahun_lulus']);
+  var idxStatus = findHeaderIndex_(headers, ['status_pendidikan']);
+  var idxSekolah = findHeaderIndex_(headers, ['nama_sekolah_tujuan', 'sekolah_tujuan']);
 
   var total = 0;
   var tahunMap = {};
@@ -514,17 +561,17 @@ function normalizeSchoolName_(name) {
 function getPpdbData_(ss) {
   var p = readKeyValueSheet_(ss, 'WEB_PPDB');
   return {
-    status: p['Status'] || 'Segera Dibuka',
-    tahunAjaran: p['Tahun_Ajaran'] || '2026/2027',
-    jadwal: p['Jadwal'] || '',
-    persyaratan: p['Persyaratan']
-      ? p['Persyaratan'].split(/\r?\n/).map(function (s) { return s.replace(/^[-•*\d.)\s]+/, '').trim(); }).filter(Boolean)
+    status: p['status'] || 'Informasi PPDB',
+    tahunAjaran: p['tahun_ajaran'] || '2026/2027',
+    jadwal: p['jadwal'] || '',
+    persyaratan: p['persyaratan']
+      ? p['persyaratan'].split(/\r?\n/).map(function (s) { return s.replace(/^[-•*\d.)\s]+/, '').trim(); }).filter(Boolean)
       : [],
-    alur: p['Alur']
-      ? p['Alur'].split(/\r?\n/).map(function (s) { return s.replace(/^[-•*\d.)\s]+/, '').trim(); }).filter(Boolean)
+    alur: p['alur']
+      ? p['alur'].split(/\r?\n/).map(function (s) { return s.replace(/^[-•*\d.)\s]+/, '').trim(); }).filter(Boolean)
       : [],
-    kontakPanitia: p['Kontak_Panitia'] || '081378950309',
-    linkFormulir: p['Link_Formulir'] || ''
+    kontakPanitia: p['kontak_panitia'] || '081378950309',
+    linkFormulir: p['link_formulir'] || ''
   };
 }
 

@@ -3,7 +3,7 @@ import { getSisfoData } from "@/lib/sisfo";
 import { DataStatusBanner } from "@/components/DataStatusBanner";
 import { BeritaClient } from "@/components/BeritaClient";
 
-export const revalidate = 600;
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Berita & Pengumuman",

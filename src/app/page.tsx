@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { getSisfoData } from "@/lib/sisfo";
+import { SLIDESHOW_PHOTOS } from "@/lib/local-photos";
 import { DataStatusBanner } from "@/components/DataStatusBanner";
 import { GtkPhotoCard } from "@/components/GtkPhotoCard";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 
-export const revalidate = 600;
+export const revalidate = 60;
 
 export default async function HomePage() {
   const data = await getSisfoData();
@@ -58,6 +60,9 @@ export default async function HomePage() {
                 <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)]">
                   {statistik.totalSiswaAktif}
                 </dd>
+                <dd className="tabular-nums mt-0.5 text-xs font-medium text-[var(--color-ink-muted)]">
+                  {statistik.lakiLaki} L · {statistik.perempuan} P
+                </dd>
               </div>
               <div>
                 <dt className="text-xs font-semibold text-[var(--color-ink-muted)]">
@@ -65,6 +70,9 @@ export default async function HomePage() {
                 </dt>
                 <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)]">
                   {statistik.jumlahRombel}
+                </dd>
+                <dd className="mt-0.5 text-xs font-medium text-[var(--color-ink-muted)]">
+                  Kelas 1A s.d. 6B
                 </dd>
               </div>
               <div>
@@ -74,6 +82,9 @@ export default async function HomePage() {
                 <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)]">
                   {gtk.length}
                 </dd>
+                <dd className="tabular-nums mt-0.5 text-xs font-medium text-[var(--color-ink-muted)]">
+                  {jumlahGuru} Guru · {jumlahTendik} Tendik
+                </dd>
               </div>
               <div>
                 <dt className="text-xs font-semibold text-[var(--color-ink-muted)]">
@@ -82,86 +93,15 @@ export default async function HomePage() {
                 <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)]">
                   {alumni.totalTerdata}
                 </dd>
+                <dd className="mt-0.5 text-xs font-medium text-[var(--color-ink-muted)]">
+                  Tracer SISFO
+                </dd>
               </div>
             </dl>
           </div>
 
           <div className="lg:col-span-5">
-            {sekolah.heroFotoUrl ? (
-              <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
-                <img
-                  src={sekolah.heroFotoUrl}
-                  alt={`Lingkungan ${sekolah.nama}`}
-                  width={800}
-                  height={560}
-                  fetchPriority="high"
-                  className="aspect-[10/7] h-auto w-full object-cover"
-                />
-              </div>
-            ) : (
-              <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-                <div className="flex items-center gap-4 border-b border-[var(--color-border)] pb-4">
-                  <img
-                    src={sekolah.logoUrl || "/tut-wuri.svg"}
-                    alt={`Lambang ${sekolah.nama}`}
-                    width={64}
-                    height={64}
-                    fetchPriority="high"
-                    className="h-16 w-16 shrink-0 object-contain"
-                  />
-                  <div>
-                    <p className="text-xs font-semibold text-[var(--color-primary)]">
-                      Data Pokok Sekolah (SISFO)
-                    </p>
-                    <p className="mt-0.5 font-serif text-lg font-bold text-[var(--color-ink)]">
-                      NPSN {sekolah.npsn}
-                    </p>
-                  </div>
-                </div>
-
-                <dl className="mt-4 space-y-3 text-sm">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--color-ink-muted)]">Pimpinan</dt>
-                    <dd className="text-right font-semibold text-[var(--color-ink)]">
-                      {sekolah.kepalaSekolah}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--color-ink-muted)]">
-                      Komposisi Siswa
-                    </dt>
-                    <dd className="tabular-nums text-right font-semibold text-[var(--color-ink)]">
-                      {statistik.lakiLaki} L / {statistik.perempuan} P
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--color-ink-muted)]">
-                      Tenaga Sekolah
-                    </dt>
-                    <dd className="tabular-nums text-right font-semibold text-[var(--color-ink)]">
-                      {jumlahGuru} Guru, {jumlahTendik} Tendik
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--color-ink-muted)]">
-                      Jam Layanan
-                    </dt>
-                    <dd className="text-right font-semibold text-[var(--color-ink)]">
-                      {sekolah.jamLayanan}
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="mt-5 border-t border-[var(--color-border)] pt-4">
-                  <Link
-                    href="/profil"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[var(--color-border-control)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-primary)] hover:bg-[#EDF2F8]"
-                  >
-                    Lihat Profil &amp; Rincian Rombel
-                  </Link>
-                </div>
-              </div>
-            )}
+            <HeroSlideshow slides={SLIDESHOW_PHOTOS} />
           </div>
         </div>
       </section>

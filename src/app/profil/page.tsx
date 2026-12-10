@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getSisfoData } from "@/lib/sisfo";
 import { DataStatusBanner } from "@/components/DataStatusBanner";
 
-export const revalidate = 600;
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Profil Sekolah & Data Rombel",
