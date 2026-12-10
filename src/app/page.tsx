@@ -24,28 +24,27 @@ export default async function HomePage() {
       <DataStatusBanner warning={data.warning} />
       <SlideNavRail />
 
-      {/* Slide 1: Beranda (Hero Tut Wuri + Slideshow Otomatis + Statistik SISFO) */}
-      <div id="beranda" className="scroll-mt-20 lg:snap-start">
-        <section className="on-dark relative overflow-hidden bg-gradient-to-br from-[#0E2A4F] via-[#143A6B] to-[#0E2A4F] pb-16 pt-10 text-white sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+      <div id="beranda" className="scroll-mt-16 sm:scroll-mt-20 lg:snap-start">
+        <section className="on-dark relative overflow-hidden bg-gradient-to-br from-[#0E2A4F] via-[#143A6B] to-[#0E2A4F] pb-12 pt-7 text-white sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16">
+          <div className="mx-auto grid max-w-6xl gap-7 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
                 NPSN {sekolah.npsn} · Tahun Ajaran {sekolah.tahunAjaran}
               </p>
-              <h1 className="heading-hero mt-3 font-bold text-white">
+              <h1 className="heading-hero mt-2.5 font-bold text-white sm:mt-3">
                 {sekolah.nama}
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#E2E8F0] sm:mt-4 sm:text-lg">
                 Sekolah Dasar Negeri di Kenagarian Bungo Pasang Salido,
                 Kecamatan {sekolah.kecamatan}, Kabupaten {sekolah.kabupaten},{" "}
-                {sekolah.provinsi}. Portal resmi ini menyajikan informasi publik
-                dan data SISFO secara terbuka bagi orang tua, siswa, dan alumni.
+                {sekolah.provinsi}. Informasi sekolah, data rombel, daftar guru,
+                dan layanan alumni untuk orang tua dan masyarakat.
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
                 <a
                   href="#ppdb"
-                  className="inline-flex min-h-[48px] items-center rounded-lg bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-[var(--color-primary-dark)] transition-all hover:brightness-95"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-[var(--color-primary-dark)] transition-all hover:brightness-95 sm:w-auto"
                 >
                   Informasi PPDB {sekolah.tahunAjaran}
                 </a>
@@ -53,13 +52,13 @@ export default async function HomePage() {
                   href={sekolah.alumniPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center rounded-lg border border-white/55 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg border border-white/55 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15 sm:w-auto"
                 >
                   Buka Portal Web Alumni
                 </a>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-xs font-medium text-[#E2E8F0] sm:text-sm">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-white/15 pt-4 text-xs font-medium text-[#E2E8F0] sm:mt-8 sm:pt-5 sm:text-sm">
                 <span>Jam layanan: {sekolah.jamLayanan}</span>
                 <span>Telepon: {sekolah.telepon}</span>
               </div>
@@ -71,58 +70,56 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Jembatan Statistik SISFO Melayang */}
         <section
           aria-label="Ringkasan data SISFO sekolah"
-          className="relative z-10 -mt-10 px-4 sm:px-6"
+          className="relative z-10 -mt-6 px-4 sm:-mt-10 sm:px-6"
         >
-          <div className="mx-auto max-w-6xl rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-[0_12px_32px_rgba(14,42,79,0.09)] sm:p-7">
-            <dl className="grid grid-cols-2 gap-5 lg:grid-cols-4 lg:divide-x lg:divide-[var(--color-border)]">
+          <div className="mx-auto max-w-6xl rounded-2xl border border-[var(--color-border)] bg-white p-4 shadow-[0_12px_32px_rgba(14,42,79,0.09)] sm:p-7">
+            <dl className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:divide-x lg:divide-[var(--color-border)]">
               <div className="lg:pr-5">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] sm:text-xs">
                   Siswa Aktif
                 </dt>
-                <dd className="tabular-nums mt-1.5 font-serif text-3xl font-bold text-[var(--color-primary)]">
+                <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)] sm:mt-1.5 sm:text-3xl">
                   {statistik.totalSiswaAktif}
                 </dd>
-                <dd className="tabular-nums mt-1 text-xs font-semibold text-[var(--color-ink-muted)]">
-                  {statistik.lakiLaki} Laki-laki · {statistik.perempuan}{" "}
-                  Perempuan
+                <dd className="tabular-nums mt-0.5 text-xs font-semibold text-[var(--color-ink-muted)] sm:mt-1">
+                  {statistik.lakiLaki} L · {statistik.perempuan} P
                 </dd>
               </div>
 
               <div className="lg:px-5">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] sm:text-xs">
                   Rombongan Belajar
                 </dt>
-                <dd className="tabular-nums mt-1.5 font-serif text-3xl font-bold text-[var(--color-primary)]">
+                <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)] sm:mt-1.5 sm:text-3xl">
                   {statistik.jumlahRombel}
                 </dd>
-                <dd className="mt-1 text-xs font-semibold text-[var(--color-ink-muted)]">
+                <dd className="mt-0.5 text-xs font-semibold text-[var(--color-ink-muted)] sm:mt-1">
                   Kelas 1A sampai 6B
                 </dd>
               </div>
 
               <div className="lg:px-5">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] sm:text-xs">
                   Guru &amp; Tendik
                 </dt>
-                <dd className="tabular-nums mt-1.5 font-serif text-3xl font-bold text-[var(--color-primary)]">
+                <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)] sm:mt-1.5 sm:text-3xl">
                   {gtk.length}
                 </dd>
-                <dd className="tabular-nums mt-1 text-xs font-semibold text-[var(--color-ink-muted)]">
-                  {jumlahGuru} Guru · {jumlahTendik} Tenaga Kependidikan
+                <dd className="tabular-nums mt-0.5 text-xs font-semibold text-[var(--color-ink-muted)] sm:mt-1">
+                  {jumlahGuru} Guru · {jumlahTendik} Tendik
                 </dd>
               </div>
 
               <div className="lg:pl-5">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] sm:text-xs">
                   Alumni Terdata
                 </dt>
-                <dd className="tabular-nums mt-1.5 font-serif text-3xl font-bold text-[var(--color-primary)]">
+                <dd className="tabular-nums mt-1 font-serif text-2xl font-bold text-[var(--color-primary)] sm:mt-1.5 sm:text-3xl">
                   {alumni.totalTerdata}
                 </dd>
-                <dd className="mt-1 text-xs font-semibold text-[var(--color-ink-muted)]">
+                <dd className="mt-0.5 text-xs font-semibold text-[var(--color-ink-muted)] sm:mt-1">
                   Tracer Lulusan SISFO
                 </dd>
               </div>
@@ -131,10 +128,9 @@ export default async function HomePage() {
         </section>
       </div>
 
-      {/* Slide 2: Sambutan Plt. Kepala Sekolah */}
       <section
         id="sambutan"
-        className="scroll-mt-20 py-14 sm:py-20 lg:snap-start"
+        className="scroll-mt-16 py-10 sm:scroll-mt-20 sm:py-16 lg:snap-start lg:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-8 md:grid-cols-12 md:items-center">
@@ -164,7 +160,7 @@ export default async function HomePage() {
                 Sambutan Pimpinan Sekolah
               </p>
               <h2 className="heading-section mt-2 font-bold text-[var(--color-ink)]">
-                Selamat Datang di Portal Resmi {sekolah.nama}
+                Sambutan Kepala Sekolah
               </h2>
 
               {sekolah.sambutanKepalaSekolah ? (
@@ -213,19 +209,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Slide 3: Mengenal Guru dan Tendik (Slide Geser Horizontal) */}
       <section
         id="guru"
-        className="scroll-mt-20 border-y border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-20 lg:snap-start"
+        className="scroll-mt-16 border-y border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:scroll-mt-20 sm:py-16 lg:snap-start lg:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
                 Pendidik &amp; Tenaga Kependidikan
               </p>
               <h2 className="heading-section mt-2 font-bold text-[var(--color-ink)]">
-                Mengenal Guru dan Tendik {sekolah.nama}
+                Guru dan Tenaga Kependidikan
               </h2>
             </div>
             <Link
@@ -240,10 +235,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Slide 4: Berita & Pengumuman + Pintasan Galeri */}
       <section
         id="berita"
-        className="scroll-mt-20 py-14 sm:py-20 lg:snap-start"
+        className="scroll-mt-16 py-10 sm:scroll-mt-20 sm:py-16 lg:snap-start lg:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
@@ -357,10 +351,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Slide 5: Profil & Ringkasan 12 Rombel */}
       <section
         id="profil-rombel"
-        className="scroll-mt-20 border-y border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-20 lg:snap-start"
+        className="scroll-mt-16 border-y border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:scroll-mt-20 sm:py-16 lg:snap-start lg:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -402,20 +395,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Slide 6: Portal Web Alumni & Tracer Lulusan */}
       <section
         id="alumni"
-        className="scroll-mt-20 py-14 sm:py-20 lg:snap-start"
+        className="scroll-mt-16 py-10 sm:scroll-mt-20 sm:py-16 lg:snap-start lg:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="on-dark rounded-2xl bg-gradient-to-br from-[#0E2A4F] to-[#143A6B] p-6 text-white sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="on-dark rounded-2xl bg-gradient-to-br from-[#0E2A4F] to-[#143A6B] p-5 text-white sm:p-10">
+            <div className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-8">
               <div className="lg:col-span-7">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
                   Tracer Lulusan Terintegrasi
                 </p>
                 <h2 className="heading-section mt-2 font-bold text-white">
-                  Portal Pendataan dan Jejaring Alumni
+                  Portal Alumni {sekolah.nama}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#E2E8F0] sm:text-base">
                   Lulusan {sekolah.nama} dapat memperbarui informasi sekolah
@@ -471,10 +463,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Slide 7: Informasi PPDB & Kontak Sekolah */}
       <section
         id="ppdb"
-        className="scroll-mt-20 border-t border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-20 lg:snap-start"
+        className="scroll-mt-16 border-t border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:scroll-mt-20 sm:py-16 lg:snap-start lg:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">

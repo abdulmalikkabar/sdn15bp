@@ -11,7 +11,6 @@ export function GtkPhotoCard({ person }: { person: GtkItem }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-white transition-transform duration-150 hover:-translate-y-0.5">
-      {/* Bingkai foto potret 3:4 dengan dimensi tetap agar nol pergeseran tata letak (R-40) */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--color-surface)]">
         {hasPhoto ? (
           <img

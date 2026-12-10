@@ -72,13 +72,12 @@ export function SiteHeader({ sekolah }: { sekolah: SekolahInfo }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/98 shadow-[0_1px_4px_rgba(14,42,79,0.06)]">
-      {/* Garis aksen resmi Tut Wuri di sisi paling atas */}
       <div className="h-1 w-full bg-[var(--color-primary)]" aria-hidden="true" />
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-3">
         <Link
-          href="/"
-          className="flex min-h-[44px] items-center gap-3 rounded-lg pr-2 text-left no-underline"
+          href="/#beranda"
+          className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-lg pr-1 text-left no-underline sm:gap-3"
         >
           <img
             src={logoSrc}
@@ -86,19 +85,21 @@ export function SiteHeader({ sekolah }: { sekolah: SekolahInfo }) {
             width={44}
             height={44}
             fetchPriority="high"
-            className="h-11 w-11 shrink-0 object-contain"
+            className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
           />
           <div className="min-w-0">
-            <span className="block truncate font-serif text-base font-bold leading-tight text-[var(--color-primary)] sm:text-lg">
+            <span className="block truncate font-serif text-sm font-bold leading-tight text-[var(--color-primary)] sm:text-lg">
               {sekolah.nama}
             </span>
-            <span className="block truncate text-xs font-medium text-[var(--color-ink-muted)]">
-              NPSN {sekolah.npsn} · Kec. {sekolah.kecamatan}, {sekolah.kabupaten}
+            <span className="block truncate text-[11px] font-medium text-[var(--color-ink-muted)] sm:text-xs">
+              NPSN {sekolah.npsn}
+              <span className="hidden sm:inline">
+                {" "}· Kec. {sekolah.kecamatan}, {sekolah.kabupaten}
+              </span>
             </span>
           </div>
         </Link>
 
-        {/* Navigasi Desktop */}
         <nav aria-label="Navigasi utama" className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
@@ -125,14 +126,13 @@ export function SiteHeader({ sekolah }: { sekolah: SekolahInfo }) {
           </ul>
         </nav>
 
-        {/* Tombol Menu Mobile berlabel jelas (bukan ikon hamburger polos) */}
         <button
           ref={triggerRef}
           type="button"
           onClick={openMenu}
           aria-expanded={menuOpen}
           aria-controls="navigasi-mobile"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-lg border border-[var(--color-border-control)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface)] lg:hidden"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--color-border-control)] bg-white px-3 py-2 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface)] lg:hidden"
         >
           <svg
             aria-hidden="true"
@@ -152,7 +152,6 @@ export function SiteHeader({ sekolah }: { sekolah: SekolahInfo }) {
         </button>
       </div>
 
-      {/* Drawer Navigasi Mobile berbasis native <dialog> */}
       <dialog
         ref={dialogRef}
         id="navigasi-mobile"

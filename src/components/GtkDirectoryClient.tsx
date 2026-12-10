@@ -44,7 +44,6 @@ export function GtkDirectoryClient({ items }: { items: GtkItem[] }) {
 
   return (
     <div>
-      {/* Kontrol Pencarian & Filter */}
       <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5">
         <div className="grid gap-4 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
@@ -106,7 +105,6 @@ export function GtkDirectoryClient({ items }: { items: GtkItem[] }) {
         </div>
       </div>
 
-      {/* Ringkasan hasil */}
       <p
         aria-live="polite"
         className="mt-5 text-sm font-medium text-[var(--color-ink-muted)]"
@@ -122,7 +120,6 @@ export function GtkDirectoryClient({ items }: { items: GtkItem[] }) {
         pendidik dan tenaga kependidikan.
       </p>
 
-      {/* Daftar Kartu Foto GTK atau Empty State */}
       {filtered.length > 0 ? (
         <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((person) => (

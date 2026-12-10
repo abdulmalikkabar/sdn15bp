@@ -53,7 +53,6 @@ export function HeroSlideshow({ slides }: { slides: SlideshowPhoto[] }) {
       aria-label="Slideshow foto pendidik dan tenaga kependidikan SDN 15 Bunga Pasang"
       className="on-dark overflow-hidden rounded-2xl border border-white/15 bg-[#0A203D] shadow-[0_20px_48px_rgba(5,16,33,0.45)]"
     >
-      {/* Bingkai foto utama */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0A203D]">
         {slides.map((slide, i) => {
           const active = i === index;
@@ -76,23 +75,20 @@ export function HeroSlideshow({ slides }: { slides: SlideshowPhoto[] }) {
           );
         })}
 
-        {/* Lencana urutan slide di kanan atas */}
         <div className="absolute right-3 top-3 rounded-md bg-[#0E2A4F]/90 px-2.5 py-1 text-xs font-bold text-white tabular-nums">
           {index + 1} / {total}
         </div>
 
-        {/* Scrim bawah kontras tinggi untuk identitas guru aktif */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#081A33] via-[#081A33]/92 to-transparent px-5 pb-4 pt-12 text-white">
-          <p className="font-serif text-lg font-bold leading-snug text-white sm:text-xl">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#081A33] via-[#081A33]/92 to-transparent px-4 pb-3.5 pt-10 text-white sm:px-5 sm:pb-4 sm:pt-12">
+          <p className="font-serif text-base font-bold leading-snug text-white sm:text-xl">
             {current.nama}
           </p>
           <p className="mt-0.5 text-xs font-medium text-[#E2E8F0] sm:text-sm">
             {current.peran}
           </p>
 
-          {/* Bilah progres posisi slide */}
           <div
-            className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/20"
+            className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/20 sm:mt-3"
             aria-hidden="true"
           >
             <div
@@ -103,9 +99,11 @@ export function HeroSlideshow({ slides }: { slides: SlideshowPhoto[] }) {
         </div>
       </div>
 
-      {/* Baris thumbnail mini + kontrol aksesibel */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0B2241] px-4 py-3">
-        <div className="flex items-center gap-1.5" aria-label="Pilih slide cepat">
+      <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#0B2241] px-3 py-2.5 sm:px-4 sm:py-3">
+        <div
+          className="hidden items-center gap-1.5 sm:flex"
+          aria-label="Pilih slide cepat"
+        >
           {thumbIndices.map((slideIdx) => {
             const slide = slides[slideIdx];
             const active = slideIdx === index;
@@ -135,7 +133,7 @@ export function HeroSlideshow({ slides }: { slides: SlideshowPhoto[] }) {
           })}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-1.5">
           <button
             type="button"
             onClick={goPrev}

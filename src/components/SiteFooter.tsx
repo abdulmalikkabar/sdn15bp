@@ -5,10 +5,9 @@ export function SiteFooter({ sekolah }: { sekolah: SekolahInfo }) {
   const logoSrc = sekolah.logoUrl || "/tut-wuri.svg";
 
   return (
-    <footer className="on-dark mt-16 border-t-4 border-[var(--color-accent)] bg-[var(--color-primary-dark)] text-[#E2E8F0]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-12">
-          {/* Identitas Sekolah */}
+    <footer className="on-dark mt-12 border-t-4 border-[var(--color-accent)] bg-[var(--color-primary-dark)] pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-[#E2E8F0] sm:mt-16 lg:pb-0">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
             <div className="flex items-start gap-3.5">
               <img
@@ -36,7 +35,6 @@ export function SiteFooter({ sekolah }: { sekolah: SekolahInfo }) {
             </p>
           </div>
 
-          {/* Tautan Halaman */}
           <div className="md:col-span-3">
             <h3 className="font-serif text-base font-bold text-white">
               Halaman Sekolah
@@ -85,7 +83,6 @@ export function SiteFooter({ sekolah }: { sekolah: SekolahInfo }) {
             </ul>
           </div>
 
-          {/* Kontak & Portal Alumni */}
           <div className="md:col-span-4">
             <h3 className="font-serif text-base font-bold text-white">
               Kontak Resmi &amp; Alumni

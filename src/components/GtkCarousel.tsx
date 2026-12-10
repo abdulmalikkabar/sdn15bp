@@ -16,11 +16,9 @@ export function GtkCarousel({ items }: { items: GtkItem[] }) {
 
   return (
     <div>
-      {/* Kontrol geser horizontal */}
-      <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-xs font-semibold text-[var(--color-ink-muted)] sm:text-sm">
-          Geser untuk melihat seluruh {items.length} pendidik dan tenaga
-          kependidikan
+          Geser ke samping untuk melihat {items.length} guru dan tendik
         </p>
         <div className="flex shrink-0 items-center gap-2">
           <button
@@ -66,17 +64,16 @@ export function GtkCarousel({ items }: { items: GtkItem[] }) {
         </div>
       </div>
 
-      {/* Jalur slide horizontal dengan native CSS scroll-snap */}
       <div
         ref={trackRef}
         tabIndex={0}
         aria-label="Slide daftar guru dan tenaga kependidikan"
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]"
+        className="flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3 [scrollbar-width:thin] sm:gap-4 sm:pb-4"
       >
         {items.map((person) => (
           <div
             key={person.nama}
-            className="w-[78vw] max-w-[270px] shrink-0 snap-start sm:w-[260px]"
+            className="w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-[250px]"
           >
             <GtkPhotoCard person={person} />
           </div>

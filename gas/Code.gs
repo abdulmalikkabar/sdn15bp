@@ -1,25 +1,7 @@
 /**
- * ============================================================================
- * GOOGLE APPS SCRIPT - PUBLIC API BRIDGE SISFO SDN 15 BUNGA PASANG
- * ============================================================================
- * Cara pasang:
- * 1. Buka Spreadsheet SISFO SDN 15 Bunga Pasang.
- * 2. Klik menu Ekstensi -> Apps Script.
- * 3. Buat file script baru (atau paste di Code.gs), lalu simpan.
- * 4. Jalankan fungsi `setupWebSheets()` SEKALI saja dari editor Apps Script
- *    untuk membuat tab tambahan WEB_Profil, WEB_Foto_GTK, WEB_Berita,
- *    WEB_Galeri, dan WEB_PPDB secara otomatis tanpa mengubah tab SISFO asli.
- * 5. Klik Terapkan (Deploy) -> Deployment Baru -> Aplikasi Web:
- *    - Jalankan sebagai: Saya (Me)
- *    - Yang memiliki akses: Siapa saja (Anyone)
- * 6. Salin URL Web App (/exec) dan masukkan ke Environment Variable Vercel:
- *    GAS_WEBAPP_URL = https://script.google.com/macros/s/.../exec
- *
- * KEAMANAN & PRIVASI:
- * Script ini menerapkan WHITELIST kolom publik secara ketat.
- * Data pribadi (NIK, NISN, NIP, NUPTK, TTL, No HP pribadi, Alamat rumah,
- * data orang tua, nomor rekening) TIDAK PERNAH dibaca atau dikirim ke luar.
- * ============================================================================
+ * Public API bridge antara Spreadsheet SISFO SDN 15 Bunga Pasang dan website Next.js.
+ * Menerapkan whitelist kolom publik ketat agar data pribadi (NIK, NISN, NIP, NUPTK,
+ * TTL, No HP pribadi, alamat rumah, data orang tua, nomor rekening) tidak pernah dikirim.
  */
 
 var CONFIG = {
@@ -576,9 +558,7 @@ function getPpdbData_(ss) {
 }
 
 /**
- * ============================================================================
- * INISIALISASI AMAN TAB WEB_* (TIDAK MENGUBAH TAB SISFO ASLI)
- * ============================================================================
+ * Inisialisasi tab tambahan WEB_* tanpa mengubah tab SISFO asli.
  */
 function setupWebSheets() {
   var ss = getSpreadsheet_();

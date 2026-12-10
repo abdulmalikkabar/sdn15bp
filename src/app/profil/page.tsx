@@ -30,8 +30,7 @@ export default async function ProfilPage() {
         </div>
       </section>
 
-      {/* Identitas & Visi Misi */}
-      <section className="py-10 sm:py-14">
+      <section className="py-8 sm:py-14">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="heading-section font-bold text-[var(--color-ink)]">
@@ -116,8 +115,7 @@ export default async function ProfilPage() {
         </div>
       </section>
 
-      {/* Tabel Rekapitulasi Siswa per Rombel (Agregat Aman dari SISFO) */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+      <section className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-8 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="heading-section font-bold text-[var(--color-ink)]">
             Rekapitulasi Peserta Didik per Rombel
@@ -128,7 +126,39 @@ export default async function ProfilPage() {
             individu siswa tidak ditampilkan pada situs publik.
           </p>
 
-          <div className="mt-6 overflow-x-auto rounded-xl border border-[var(--color-border)] bg-white">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:hidden">
+            {statistik.rombel.map((r) => (
+              <div
+                key={r.kelas}
+                className="rounded-xl border border-[var(--color-border)] bg-white p-3.5"
+              >
+                <p className="text-xs font-bold text-[var(--color-primary)]">
+                  {r.kelas}
+                </p>
+                <p className="tabular-nums mt-1 font-serif text-xl font-bold text-[var(--color-ink)]">
+                  {r.total} siswa
+                </p>
+                <p className="tabular-nums mt-0.5 text-xs text-[var(--color-ink-muted)]">
+                  {r.lakiLaki} L · {r.perempuan} P
+                </p>
+              </div>
+            ))}
+            <div className="col-span-2 rounded-xl border border-[var(--color-primary)] bg-[var(--color-primary)] p-4 text-white">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold">
+                  Total ({statistik.jumlahRombel} Rombel)
+                </span>
+                <span className="tabular-nums font-serif text-xl font-bold">
+                  {statistik.totalSiswaAktif} siswa
+                </span>
+              </div>
+              <p className="tabular-nums mt-1 text-xs text-[#E2E8F0]">
+                {statistik.lakiLaki} Laki-laki · {statistik.perempuan} Perempuan
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 hidden overflow-x-auto rounded-xl border border-[var(--color-border)] bg-white sm:block">
             <table className="w-full min-w-[480px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--color-border)] bg-[var(--color-primary)] text-white">

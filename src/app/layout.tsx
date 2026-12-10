@@ -3,6 +3,7 @@ import "./globals.css";
 import { getSisfoData } from "@/lib/sisfo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 export const metadata: Metadata = {
   title: {
@@ -43,6 +44,7 @@ export default async function RootLayout({
           {children}
         </main>
         <SiteFooter sekolah={data.sekolah} />
+        <MobileBottomNav />
       </body>
     </html>
   );
