@@ -1,6 +1,6 @@
-# Portal Resmi UPT SDN 15 Bunga Pasang
+# Portal Resmi SDN 15 Bunga Pasang
 
-Website resmi **UPT SDN 15 Bunga Pasang** (NPSN `10302160`, Kecamatan IV Jurai, Kabupaten Pesisir Selatan, Sumatera Barat) yang dibangun dengan **Next.js (App Router)** untuk deployment di **Vercel** dan terhubung ke database **SISFO Google Spreadsheet** melalui **Google Apps Script (GAS)**.
+Website resmi **SDN 15 Bunga Pasang** (NPSN `10302160`, Kecamatan IV Jurai, Kabupaten Pesisir Selatan, Sumatera Barat) yang dibangun dengan **Next.js (App Router)** untuk deployment di **Vercel** dan terhubung ke database **SISFO Google Spreadsheet** melalui **Google Apps Script (GAS)**.
 
 ## Arsitektur
 

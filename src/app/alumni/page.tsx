@@ -7,7 +7,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Portal Alumni & Tracer Lulusan",
   description:
-    "Statistik sebaran lulusan dan akses langsung ke Portal Web Alumni UPT SDN 15 Bunga Pasang.",
+    "Statistik sebaran lulusan dan akses langsung ke Portal Web Alumni SDN 15 Bunga Pasang.",
 };
 
 export default async function AlumniPage() {

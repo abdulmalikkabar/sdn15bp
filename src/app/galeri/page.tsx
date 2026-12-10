@@ -8,7 +8,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Galeri Kegiatan",
   description:
-    "Dokumentasi foto kegiatan pembelajaran dan ekstrakurikuler UPT SDN 15 Bunga Pasang.",
+    "Dokumentasi foto kegiatan pembelajaran dan ekstrakurikuler SDN 15 Bunga Pasang.",
 };
 
 export default async function GaleriPage() {

@@ -8,7 +8,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Berita & Pengumuman",
   description:
-    "Berita kegiatan sekolah dan pengumuman resmi UPT SDN 15 Bunga Pasang.",
+    "Berita kegiatan sekolah dan pengumuman resmi SDN 15 Bunga Pasang.",
 };
 
 export default async function BeritaPage() {

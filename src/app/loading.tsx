@@ -6,7 +6,7 @@ export default function Loading() {
       className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
     >
       <p className="text-sm font-semibold text-[var(--color-primary)]">
-        Memuat data resmi UPT SDN 15 Bunga Pasang dari SISFO...
+        Memuat data resmi SDN 15 Bunga Pasang dari SISFO...
       </p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3].map((n) => (

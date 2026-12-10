@@ -13,7 +13,7 @@ export const SISFO_BASELINE: SisfoPayload = {
   source: "sisfo-baseline",
   generatedAt: "2026-12-10T00:00:00.000Z",
   sekolah: {
-    nama: "UPT SDN 15 Bunga Pasang",
+    nama: "SDN 15 Bunga Pasang",
     npsn: "10302160",
     jenjang: "Sekolah Dasar Negeri",
     kecamatan: "IV Jurai",

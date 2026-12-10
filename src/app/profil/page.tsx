@@ -7,7 +7,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Profil Sekolah & Data Rombel",
   description:
-    "Identitas resmi, visi misi, dan statistik rombongan belajar UPT SDN 15 Bunga Pasang (NPSN 10302160).",
+    "Identitas resmi, visi misi, dan statistik rombongan belajar SDN 15 Bunga Pasang (NPSN 10302160).",
 };
 
 export default async function ProfilPage() {

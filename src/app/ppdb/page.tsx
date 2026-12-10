@@ -7,7 +7,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Informasi PPDB",
   description:
-    "Jadwal, persyaratan, alur pendaftaran, dan kontak panitia PPDB UPT SDN 15 Bunga Pasang.",
+    "Jadwal, persyaratan, alur pendaftaran, dan kontak panitia PPDB SDN 15 Bunga Pasang.",
 };
 
 export default async function PpdbPage() {

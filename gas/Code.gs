@@ -216,7 +216,7 @@ function getSekolahData_(ss) {
   var wp = readKeyValueSheet_(ss, 'WEB_Profil');
 
   return {
-    nama: wp['Nama_Resmi'] || ds['Nama Sekolah'] || 'UPT SDN 15 Bunga Pasang',
+    nama: wp['Nama_Resmi'] || ds['Nama Sekolah'] || 'SDN 15 Bunga Pasang',
     npsn: wp['NPSN'] || '10302160',
     jenjang: 'Sekolah Dasar Negeri',
     kecamatan: ds['Kecamatan'] || 'IV Jurai',
@@ -541,7 +541,7 @@ function setupWebSheets() {
     var sProfil = ss.insertSheet('WEB_Profil');
     sProfil.getRange(1, 1, 16, 2).setValues([
       ['Kunci', 'Nilai'],
-      ['Nama_Resmi', 'UPT SDN 15 Bunga Pasang'],
+      ['Nama_Resmi', 'SDN 15 Bunga Pasang'],
       ['NPSN', '10302160'],
       ['Kabupaten', 'Pesisir Selatan'],
       ['Provinsi', 'Sumatera Barat'],

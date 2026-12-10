@@ -8,7 +8,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Direktori Guru & Tenaga Kependidikan",
   description:
-    "Daftar lengkap guru kelas, guru mata pelajaran, dan tenaga kependidikan UPT SDN 15 Bunga Pasang.",
+    "Daftar lengkap guru kelas, guru mata pelajaran, dan tenaga kependidikan SDN 15 Bunga Pasang.",
 };
 
 export default async function GuruPage() {

@@ -1,9 +1,9 @@
-# DESIGN.md - Portal Resmi UPT SDN 15 Bunga Pasang
+# DESIGN.md - Portal Resmi SDN 15 Bunga Pasang
 
 ## Design Read
 
 Audience: orang tua murid, calon peserta didik baru, alumni, guru, dan masyarakat di Kenagarian Bungo Pasang Salido, Kec. IV Jurai, Kab. Pesisir Selatan, Sumatera Barat.
-Domain: lembaga pendidikan dasar negeri (UPT SDN 15 Bunga Pasang, NPSN 10302160).
+Domain: lembaga pendidikan dasar negeri (SDN 15 Bunga Pasang, NPSN 10302160).
 Tone: resmi, cerah, tenang, mudah dibaca di ponsel oleh orang tua, dan terbuka terhadap data sekolah yang dapat diverifikasi.
 
 Dials: `ENERGY 1 / RHYTHM 2 / MOTION 1`

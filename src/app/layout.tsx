@@ -6,11 +6,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: {
-    default: "UPT SDN 15 Bunga Pasang | Portal Resmi Sekolah",
-    template: "%s | UPT SDN 15 Bunga Pasang",
+    default: "SDN 15 Bunga Pasang | Portal Resmi Sekolah",
+    template: "%s | SDN 15 Bunga Pasang",
   },
   description:
-    "Portal informasi resmi UPT SDN 15 Bunga Pasang (NPSN 10302160), Kecamatan IV Jurai, Kabupaten Pesisir Selatan, Sumatera Barat. Terhubung dengan data SISFO sekolah.",
+    "Portal informasi resmi SDN 15 Bunga Pasang (NPSN 10302160), Kecamatan IV Jurai, Kabupaten Pesisir Selatan, Sumatera Barat. Terhubung dengan data SISFO sekolah.",
 };
 
 export default async function RootLayout({
