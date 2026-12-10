@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f6f8fb;
+  --color-ink: #142136;
+  --color-ink-muted: #475569;
+  --color-primary: #143a6b;
+  --color-primary-dark: #0e2a4f;
+  --color-accent: #f2b705;
+  --color-accent-bg: #fff9e6;
+  --color-accent-text: #855800;
+  --color-border: #cbd5e1;
+  --color-border-control: #64748b;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif), Georgia, serif;
+    color: var(--color-ink);
+  }
+
+  /* Base-layer pointer affordance (R-39) */
+  button:not(:disabled),
+  a[href],
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast visible focus indicator (R-32) */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.heading-hero {
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.heading-section {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+/* Native <dialog> backdrop styling (Modern Web Guidance) */
+dialog.school-dialog::backdrop {
+  background-color: rgba(14, 42, 79, 0.58);
+}
+
+dialog.school-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(92vw, 44rem);
+  width: 100%;
+  margin: auto;
+}
+
+dialog.mobile-nav-dialog::backdrop {
+  background-color: rgba(14, 42, 79, 0.58);
+}
+
+dialog.mobile-nav-dialog {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: min(85vw, 20rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* Skip link for keyboard navigation (R-32) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 60;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

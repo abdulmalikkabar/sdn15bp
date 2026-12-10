@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Lambang Tut Wuri Handayani">
+  <title>Tut Wuri Handayani</title>
+  <!-- Bidang segi lima biru resmi Tut Wuri -->
+  <polygon points="60,6 112,44 92,108 28,108 8,44" fill="#143A6B" stroke="#F2B705" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="60,13 105,46 87,102 33,102 15,46" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.7" stroke-linejoin="round"/>
+  <!-- Sayap Garuda stilasi -->
+  <path d="M24 52 C34 50 44 55 52 66 C41 64 31 61 24 52 Z" fill="#FFFFFF"/>
+  <path d="M28 63 C37 62 45 66 52 74 C42 73 34 70 28 63 Z" fill="#FFFFFF"/>
+  <path d="M96 52 C86 50 76 55 68 66 C79 64 89 61 96 52 Z" fill="#FFFFFF"/>
+  <path d="M92 63 C83 62 75 66 68 74 C78 73 86 70 92 63 Z" fill="#FFFFFF"/>
+  <!-- Buku terbuka -->
+  <path d="M40 78 Q50 73 60 79 Q70 73 80 78 L80 87 Q70 82 60 88 Q50 82 40 87 Z" fill="#FFFFFF"/>
+  <!-- Api / Belencong emas di tengah -->
+  <path d="M60 28 C66 36 69 44 65 52 C63 55 61 57 60 60 C59 57 57 55 55 52 C51 44 54 36 60 28 Z" fill="#F2B705"/>
+  <circle cx="60" cy="46" r="4.5" fill="#143A6B"/>
+  <!-- Pita Tut Wuri Handayani -->
+  <rect x="26" y="89" width="68" height="12" rx="3" fill="#F2B705"/>
+  <text x="60" y="97.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="800" fill="#0E2A4F" letter-spacing="0.4">TUT WURI HANDAYANI</text>
+</svg>
